@@ -681,7 +681,7 @@ When port 443 is taken, sites move to another port and `up` prints the address; 
 
 `djoser share` gives the running site a temporary public address with no account. For Laravel, set `APP_URL` to it and trust proxies, or styles and links may break.
 
-`djoser share --tailscale` gives it an address on your [Tailscale](https://tailscale.com) network instead, such as `https://pc.tailnet.ts.net`, with a real certificate, reachable only from your devices and the people you share the machine with in Tailscale. The first time, Tailscale prints a link to enable Serve for your tailnet. Two projects can be shared at once: the second gets `:8443`. `djoser.yaml` and `https://<domain>` stay as they are. For Laravel, trust proxies from `127.0.0.1` so links use this address, and set `APP_URL` to it for links made outside a request, such as in mail.
+`djoser share --tailscale` gives it an address on your [Tailscale](https://tailscale.com) network instead, such as `https://pc.tailnet.ts.net`, with a real certificate, reachable only from your devices and the people you share the machine with in Tailscale. The first time, Tailscale prints a link to enable Serve for your tailnet. Two projects can be shared at once: the second gets `:8443`. `djoser.yaml` and `https://<domain>` stay as they are. Pages build their links on this address with no change to the app; links made outside a request, such as in mail or queued jobs, still use `APP_URL`.
 
 ## Databases and backups
 
