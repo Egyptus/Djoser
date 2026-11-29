@@ -82,6 +82,7 @@ Name a host or port yourself, and the connection Djoser adds is left out. With t
 |---|---|
 | `djoser trust` | Trust Djoser's local certificate for this user, so browsers accept `https://` sites |
 | `djoser share` | A temporary public address for the running site through Cloudflare, until Ctrl+C |
+| `djoser share --tailscale` | An address on your Tailscale network instead, such as `https://pc.tailnet.ts.net`, until Ctrl+C |
 | `djoser ports` | Every port Djoser keeps, what it is for, and whether Djoser or another program holds it |
 | `djoser ports move <service>` | Give the project's server the first free port after its usual one, through `port:` in `djoser.yaml` |
 | `djoser ports move mysql 3307` | That port |

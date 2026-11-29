@@ -21,7 +21,7 @@ Djoser is a developer environment for Windows. A project's `djoser.yaml` says wh
    - `djoser init` takes the defaults; pass `--name`, `--domain`, `--root`, `--php` to choose.
    - `djoser db restore`, `djoser uninstall` of a version in use, and `djoser self-update` stop with an error unless given `-y`.
 5. **Ask the user before** `djoser remove` (it does not ask without a terminal), `djoser down` of a running project, any `-y` that replaces or removes something (`db restore -y`, `uninstall -y`, `deploy -y`, `self-update -y`), and `djoser deploy` when a `deploy.sh` already exists.
-6. **Do not run commands that wait for Ctrl+C**: `djoser share`, `djoser logs <worker> -f`, `djoser status -w`, and a dev server such as `djoser npm run dev`. Use `djoser logs <worker>` (add `-n 200` for more), or start a worker with `djoser workers start dev`.
+6. **Do not run commands that wait for Ctrl+C**: `djoser share` (and `djoser share --tailscale`), `djoser logs <worker> -f`, `djoser status -w`, and a dev server such as `djoser npm run dev`. Use `djoser logs <worker>` (add `-n 200` for more), or start a worker with `djoser workers start dev`.
 7. **Data is safe, keep it so.** `down`, `remove` and `uninstall` never delete databases or project files, and Djoser never deletes a backup. Before a destructive migration (`migrate:fresh`, a dropped column), run `djoser db backup` first.
 8. **Inside the project, Djoser writes only `djoser.yaml`, `.env` (only after the user types yes in `env sync`) and `deploy.sh` (only from `djoser deploy`).** Commands like `use`, `install php-ext`, `config php` and `workers ... --save` edit `djoser.yaml` for you, keeping its comments.
 

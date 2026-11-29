@@ -602,6 +602,7 @@ Name a host or port yourself, and the connection Djoser adds is left out. With t
 |---|---|
 | `djoser trust` | Trust Djoser's local certificate for this user, so browsers accept `https://` sites |
 | `djoser share` | A temporary public address for the running site through Cloudflare, until Ctrl+C |
+| `djoser share --tailscale` | An address on your Tailscale network instead, such as `https://pc.tailnet.ts.net`, until Ctrl+C |
 | `djoser ports` | Every port Djoser keeps, what it is for, and whether Djoser or another program holds it |
 | `djoser ports move <service>` | Give the project's server the first free port after its usual one, through `port:` in `djoser.yaml` |
 | `djoser ports move mysql 3307` | That port |
@@ -679,6 +680,8 @@ Then run `djoser up` again. The hosts file has no wildcards, so `aliases: ["*"]`
 When port 443 is taken, sites move to another port and `up` prints the address; when port 80 is taken, `http://` addresses stop redirecting. `djoser ports` shows who holds them.
 
 `djoser share` gives the running site a temporary public address with no account. For Laravel, set `APP_URL` to it and trust proxies, or styles and links may break.
+
+`djoser share --tailscale` gives it an address on your [Tailscale](https://tailscale.com) network instead, such as `https://pc.tailnet.ts.net`, with a real certificate, reachable only from your devices and the people you share the machine with in Tailscale. The first time, Tailscale prints a link to enable Serve for your tailnet. Two projects can be shared at once: the second gets `:8443`. `djoser.yaml` and `https://<domain>` stay as they are. For Laravel, trust proxies from `127.0.0.1` so links use this address, and set `APP_URL` to it for links made outside a request, such as in mail.
 
 ## Databases and backups
 
